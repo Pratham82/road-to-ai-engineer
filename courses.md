@@ -56,6 +56,8 @@
 - [Stanford CS231N: Deep Learning for Computer Vision (2025)](https://youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16)
 - [Stanford CS236: Deep Generative Models (2023)](https://youtube.com/playlist?list=PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8)
 - [Stanford CS336: Language Modeling from Scratch (2025)](https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_)
+- [Stanford CS224V: Agentic AI (Fall 2026)](https://web.stanford.edu/class/cs224v/) — course site; recordings are on Canvas.
+- [Stanford CS 329Z: Engineering AI Agents (Fall 2026)](https://cs329z.stanford.edu/) — lecture videos linked from the schedule. Study order: [Stanford AI Agents track](roadmaps/stanford-agents-track.md).
 - [Stanford CME295: Transformers & LLMs (2025)](https://youtube.com/playlist?list=PLoROMvodv4rObv1FMizXqumgVVdzX4_05)
 - [RL Course by David Silver](https://www.youtube.com/playlist?list=PLzuuYNsE1EZAXYR4FJ75jcJseBmo4KQ9-) (DeepMind / UCL).
 
