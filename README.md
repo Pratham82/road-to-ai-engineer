@@ -48,6 +48,19 @@ flowchart TD
 
     P2 -. "parallel thread, after Phase 2" .-> S1
 
+    subgraph CS50 ["Harvard CS50 AI Track · optional side thread"]
+        direction TB
+        H0["⭐ Week 0 · Search<br/><i>take it · new topic, after Phase 0</i>"]
+        H1["Week 1 · Knowledge<br/><i>optional · new topic</i>"]
+        H2["⭐ Week 2 · Uncertainty<br/><i>take it · parallels Phase 1</i>"]
+        H3["Week 3 · Optimization<br/><i>optional · new topic</i>"]
+        H4["Weeks 4–6 · Learning, Neural Networks, Language<br/><i>skip or skim · parallels Phases 2–4</i>"]
+        H0 --> H1 --> H2 --> H3 --> H4
+        H0 -- "short path" --> H2
+    end
+
+    P0 -. "side thread, after Phase 0" .-> H0
+
     classDef core fill:#0b1f3a,stroke:#22d3ee,stroke-width:2px,color:#e5f6ff;
     classDef track fill:#1e1b3a,stroke:#a78bfa,stroke-width:1px,color:#ede9fe,stroke-dasharray:4 3;
     classDef goal fill:#0f2e1d,stroke:#34d399,stroke-width:2px,color:#d1fae5;
@@ -58,9 +71,13 @@ flowchart TD
     classDef stanfordCore fill:#5a1616,stroke:#fca5a5,stroke-width:2px,color:#fff1f2;
     class S2,S4,S5 stanford;
     class S1,S3 stanfordCore;
+    classDef cs50 fill:#33230a,stroke:#fbbf24,stroke-width:1px,color:#fef3c7,stroke-dasharray:4 3;
+    classDef cs50Pick fill:#5c3d0a,stroke:#fcd34d,stroke-width:2px,color:#fffbeb;
+    class H1,H3,H4 cs50;
+    class H0,H2 cs50Pick;
 ```
 
-**Diagram → files:** Phases 0–4 map to the [Personalised roadmap](roadmaps/personalized-ml-dl-ai/README.md) (its former "Phase 1: Math + Python" is now split into Phase 0 + Phase 1; Phases 2–4 are unchanged) · Phase 5 is the [Agent Engineering](roadmaps/agent-engineering-roadmap.md) track · [Maths for ML](roadmaps/maths-for-ml.md) · [4-month fast track](roadmaps/ai-engineer-roadmap.md) · [Stanford AI Agents track](roadmaps/stanford-agents-track.md). Phase-by-phase tracking lives in the [study tracker](study-tracker/README.md). The fast-track and agent roadmaps keep their own internal "Phase N" numbering; the 0–5 numbers above are the ones to use when tracking progress. At every stage, pull specifics from [courses](courses.md), [playlists](playlists.md), and [resources](resources.md).
+**Diagram → files:** Phases 0–4 map to the [Personalised roadmap](roadmaps/personalized-ml-dl-ai/README.md) (its former "Phase 1: Math + Python" is now split into Phase 0 + Phase 1; Phases 2–4 are unchanged) · Phase 5 is the [Agent Engineering](roadmaps/agent-engineering-roadmap.md) track · [Maths for ML](roadmaps/maths-for-ml.md) · [4-month fast track](roadmaps/ai-engineer-roadmap.md) · [Stanford AI Agents track](roadmaps/stanford-agents-track.md) · [Harvard CS50 AI track](roadmaps/cs50-ai-track.md). Phase-by-phase tracking lives in the [study tracker](study-tracker/README.md). The fast-track and agent roadmaps keep their own internal "Phase N" numbering; the 0–5 numbers above are the ones to use when tracking progress. At every stage, pull specifics from [courses](courses.md), [playlists](playlists.md), and [resources](resources.md).
 
 ## Contents
 
@@ -74,6 +91,7 @@ flowchart TD
 - [AI Engineer Roadmap (4-Month Fast Track)](roadmaps/ai-engineer-roadmap.md)
 - [Agent Engineering Roadmap (~42 Weeks)](roadmaps/agent-engineering-roadmap.md) — the source for Phase 5 (its internal Phase 0–5 numbering is separate)
 - [Stanford AI Agents Track](roadmaps/stanford-agents-track.md) — optional parallel thread, in order: CS224N → CS224U → CS 329Z (main course) → CS224V → CS336.
+- [Harvard CS50 AI Track](roadmaps/cs50-ai-track.md) — optional side thread: how each week parallels the core phases, and which weeks to take.
 - [Maths for ML Roadmap](roadmaps/maths-for-ml.md)
 - [Full AI Engineering Curriculum (18–24 Months)](roadmaps/full-curriculum-18-24mo.md)
 - [Community Study Approaches](roadmaps/community-study-approaches.md) — how experienced people actually studied ML.
@@ -117,6 +135,7 @@ A few principles that recur across the roadmaps:
     ├── ai-engineer-roadmap.md
     ├── agent-engineering-roadmap.md
     ├── stanford-agents-track.md
+    ├── cs50-ai-track.md
     ├── maths-for-ml.md
     ├── full-curriculum-18-24mo.md
     └── community-study-approaches.md
