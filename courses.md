@@ -47,7 +47,7 @@
 - [Stanford CS229: Machine Learning (Andrew Ng, Autumn 2018)](https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU)
 - [Stanford CS229M: Machine Learning Theory](https://youtube.com/playlist?list=PLoROMvodv4rP8nAmISxFINlGKSK4rbLKh)
 - [Stanford CS230: Deep Learning (2025, Andrew Ng)](https://youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X)
-- [Harvard CS50's Introduction to AI with Python](https://cs50.harvard.edu/ai/) ([Harvard course page](https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python)) — free, 7 weeks at 10–30 hrs/week. **Optional side course, not part of the core path.** Best picks: Week 0 (Search) after Phase 0 and Week 2 (Uncertainty) during Phase 1. Weeks 4–6 overlap Phases 2–4, and the neural network week uses TensorFlow, not PyTorch.
+- [Harvard CS50's Introduction to AI with Python](https://cs50.harvard.edu/ai/) ([Harvard course page](https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python)) — free, 7 weeks at 10–30 hrs/week. **Optional side course, not part of the core path.** Best picks: Week 0 (Search) after Phase 0 and Week 2 (Uncertainty) during Phase 1. Weeks 4–6 overlap Phases 2–4, and the neural network week uses TensorFlow, not PyTorch. Week-by-week map: [CS50 AI track](roadmaps/cs50-ai-track.md).
 - [Stanford CS221: Artificial Intelligence](https://youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2)
 - [Stanford CS109: Introduction to Probability](https://youtube.com/playlist?list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg)
 - [Stanford Statistical Learning](https://youtube.com/playlist?list=PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ)
