@@ -9,12 +9,12 @@ Mastery per subskill, from the phase [README](README.md). Updated by `/log-sessi
 | Subskill | Level | Last checked |
 |---|---|---|
 | Type hints & dataclasses | – | |
-| Iterators & generators | – | |
-| Decorators & context managers | – | |
-| Virtual envs & packaging | – | |
-| AsyncIO basics | – | |
+| Iterators & generators | 1 | 2026-12-25 |
+| Decorators & context managers | 2 | 2026-12-18 |
+| Virtual envs & packaging | 2 | 2026-12-18 |
+| AsyncIO basics | 1 | 2026-12-18 |
 | APIs, JSON & tool-calling patterns | – | |
-| NumPy vectorization | – | |
+| NumPy vectorization | 0 | 2026-12-18 |
 | Pandas dataframes | – | |
 | Matplotlib plotting | – | |
 | Jupyter workflow | – | |
@@ -29,19 +29,23 @@ One line per check: `YYYY-MM-DD: what he did (unaided / with help / diagnostic /
 
 ### Iterators & generators
 
-- (none yet)
+- 2026-12-18: diagnostic. Predicted `start, made g, 1, 2, g`: did not know calling a generator function runs no body code, or that one `next()` stops at the first `yield`. Provisional 1.
+- 2026-12-25: with help. After teaching, got the `made g` / `start` order after one narrower question; confirmed the rest by running the code.
+- 2026-12-25: with help. Predicted `start, 1, middle, 2, end` correctly; needed a nudge to say the third `next()` raises `StopIteration`.
+- 2026-12-25: with help. Got the `for`-loop output (`... end, after loop`) himself but could not explain why it doesn't crash; explained after 2 tries.
+- 2026-12-25: unaided after running. Explained that a reused generator is exhausted and fixed it with a fresh `g = count()`. Level stays 1 until recall on a later day.
 
 ### Decorators & context managers
 
-- (none yet)
+- 2026-12-18: diagnostic. Knew the wrapper uppercases the result; answer muddled ("prints hi sam but ... capitalize"); did not say that `greet` now points to `wrapper`. Provisional 2.
 
 ### Virtual envs & packaging
 
-- (none yet)
+- 2026-12-18: diagnostic. Knows to create a venv and install there, knows uv exists; gave no concrete commands and no reason not to install into system Python. Provisional 2.
 
 ### AsyncIO basics
 
-- (none yet)
+- 2026-12-18: diagnostic. Estimated 3 s (actual 2 s); proposed fix was changing the argument to `fetch(1)` rather than running both concurrently. Knows `await` syntax only. Provisional 1.
 
 ### APIs, JSON & tool-calling patterns
 
@@ -49,7 +53,7 @@ One line per check: `YYYY-MM-DD: what he did (unaided / with help / diagnostic /
 
 ### NumPy vectorization
 
-- (none yet)
+- 2026-12-18: diagnostic. "I don't know" for `np.array * 2 + 1` vs `list * 2`. Provisional 0.
 
 ### Pandas dataframes
 
