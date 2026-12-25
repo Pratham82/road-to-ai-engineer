@@ -74,6 +74,8 @@ def link_key(url):
     if host in ("x.com", "twitter.com"):
         status = re.search(r"/status/(\d+)", path)
         return f"x:{status[1]}" if status else f"x.com{path}".lower()
+    if host == "t.co":
+        return f"t.co{path}"  # its query string never changes where it goes
     if host == "youtu.be":
         return f"yt:{path.strip('/')}"
     if host == "youtube.com" and path == "/watch" and "v" in query:

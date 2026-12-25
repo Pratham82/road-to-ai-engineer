@@ -14,6 +14,7 @@ class LinkVaultTest(unittest.TestCase):
         for a, b in [
             ("https://x.com/a/status/12?s=09", "https://x.com/i/status/12"),
             ("https://youtu.be/abc?si=x", "https://www.youtube.com/watch?v=abc&t=5"),
+            ("https://t.co/Ab?ssr=true", "https://t.co/Ab"),
             ("https://www.site.com/a/?utm_source=q", "https://site.com/a"),
         ]:
             self.assertEqual(lv.link_key(a), lv.link_key(b))

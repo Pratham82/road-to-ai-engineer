@@ -12,3 +12,6 @@ https://x.com/i/status/2005442816571474342
 
 # Enrollment page for a past webinar
 https://sp-events.courses.nvidia.com/DLI-AgenticAIWebinar-India25
+
+# 3Blue1Brown home page with a topic filter: the site is already listed
+https://www.3blue1brown.com/?topic=neural-networks
