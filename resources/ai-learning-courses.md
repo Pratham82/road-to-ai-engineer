@@ -189,3 +189,13 @@ These have no separate course link, so the post is the link.
 - [@vicky_grok: Stanford 1 hour lecture on building LLMs](https://x.com/i/status/2071071755779862703)
 - [Satyabrata Samal: 12 weeks, 12 builds AI engineer plan (Instagram)](https://www.instagram.com/reel/DehFDtttZDT/)
 - [Chinar Arora: free 12-week AI engineer roadmap (Instagram)](https://www.instagram.com/reel/DeS86CXTBua/)
+
+## New from Link Vault
+
+Added automatically; not sorted into the sections above yet.
+
+<!-- link-vault:new:start -->
+- [@BrainQuestor: 斯坦福大学把一套 8 节课的人工智能课程免费开放了，不需要任何技术背景。](https://x.com/BrainQuestor/status/2136282038898737621) (saved 2026-12-25)
+- [@supremaxbt: Anthropic hired this engineer at $250K-$750K a year because he knows how to build harnesses for multi-agen…](https://x.com/supremaxbt/status/2103175139462623254) (saved 2026-09-29)
+- [@victor\_explore: This YouTube Channel is a goldmine to understand Machine Learning Concepts. Link in comment. pic.twitt…](https://x.com/victor_explore/status/1959631838613499944) (saved 2025-08-25)
+<!-- link-vault:new:end -->
