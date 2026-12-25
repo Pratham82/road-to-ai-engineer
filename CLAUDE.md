@@ -14,6 +14,7 @@ Senior frontend engineer (5+ yrs, React/Next.js/TS, some FastAPI/AWS) moving int
 - Status: `study-tracker/PROGRESS.md`.
 - Mastery per subskill: `study-tracker/phase-N-*/SKILL-MAP.md`. Review schedule: `study-tracker/REVIEW.md`.
 - Wider reference material (roadmaps, courses, playlists) lives at the repo root and in `roadmaps/`; it is background, not the study plan.
+- `resources/` holds links synced from his Link Vault by `/sync-link-vault` and a daily GitHub Action. Also background: never pull from it into the study plan.
 
 Phases 0 to 5 run **strictly in order**. Never reorder them, never start a phase while the previous checkpoint has unticked boxes. Find the current phase from `PROGRESS.md` (status 🟦).
 

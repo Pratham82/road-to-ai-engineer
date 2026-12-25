@@ -1,0 +1,70 @@
+# Copies new links from the "AI Courses" and "Maths for AI" collections in Link Vault into
+# resources/, and opens a PR (or adds to the open one). Needs the LINK_VAULT_TOKEN secret.
+name: Sync Link Vault
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 08:47 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: sync-link-vault
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: link-vault-sync
+      BASE: ${{ github.event.repository.default_branch }}
+      SCRIPTS: .claude/skills/sync-link-vault/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Test the script
+        run: python3 -m unittest discover -s "$SCRIPTS"
+
+      - name: Continue the open PR, or start a new branch
+        id: pr
+        run: |
+          number=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          if [ -n "$number" ]; then git checkout "$BRANCH"; else git checkout -B "$BRANCH"; fi
+
+      - name: Sync
+        id: sync
+        shell: bash # sets pipefail, so a failed sync isn't hidden by tee
+        env:
+          LINK_VAULT_TOKEN: ${{ secrets.LINK_VAULT_TOKEN }}
+        run: |
+          if [ -z "$LINK_VAULT_TOKEN" ]; then
+            echo "::warning::LINK_VAULT_TOKEN secret is not set, so nothing was synced."
+            exit 0
+          fi
+          python3 "$SCRIPTS/link_vault.py" sync | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$(git status --porcelain resources)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Push and open the PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources
+          git commit -m "resources: sync links from Link Vault"
+          if [ -n "$PR_NUMBER" ]; then
+            git push origin "$BRANCH"
+          else
+            # No open PR, so anything left on this branch was already merged or closed.
+            git push --force origin "$BRANCH"
+            gh pr create --head "$BRANCH" --base "$BASE" \
+              --title "resources: sync links from Link Vault" \
+              --body "New links from the AI Courses and Maths for AI collections, under \"New from Link Vault\" in each file. Run \`/sync-link-vault\` on this branch to sort them into sections."
+          fi

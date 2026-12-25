@@ -1,0 +1,14 @@
+# Links in the synced Link Vault collections that should not be added to resources/*.md.
+# One URL per line, with the reason above it. Read by .claude/skills/sync-link-vault.
+
+# Lists of Anthropic courses and docs: covered by the Claude Academy entries
+https://x.com/i/status/2059219996442497295
+https://x.com/i/status/2058166657638375896
+https://x.com/i/status/2033196599376265618
+https://t.co/fB5H27Kd0d
+
+# Announces the DeepLearning.AI Claude Code course, which is listed directly
+https://x.com/i/status/2005442816571474342
+
+# Enrollment page for a past webinar
+https://sp-events.courses.nvidia.com/DLI-AgenticAIWebinar-India25
