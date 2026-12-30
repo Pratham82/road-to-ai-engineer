@@ -1,0 +1,5 @@
+node_modules/
+dist/
+__pycache__/
+# Generated from the repo's Markdown by build_data.py
+src/data.json

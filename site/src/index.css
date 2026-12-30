@@ -1,0 +1,680 @@
+/* index.html sets data-theme before first paint; ThemeToggle changes it. */
+:root {
+  color-scheme: light;
+  --yel: #f7c600;
+  --bg: #fff;
+  --ink: #1b1f23;
+  --dim: #565d64;
+  --line: #dfe2e4;
+  --soft: #f4f4f1;
+  --sky: #c4e3f4;
+  --sky2: #eef8fd;
+  --far: #a9cfe0;
+  --near: #7fb0c6;
+  --verge: #e4d3a6;
+  --road: #3a3f44;
+  --red: #c92a20;
+  --link: #0b5a86;
+  --bar: #3a3f44;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15181b;
+  --ink: #eef0f1;
+  --dim: #a7afb6;
+  --line: #33393f;
+  --soft: #1e2226;
+  --sky: #132636;
+  --sky2: #28465a;
+  --far: #23404f;
+  --near: #1b3340;
+  --verge: #4a432f;
+  --road: #0c0e10;
+  --red: #ff7a6e;
+  --link: #8accef;
+  --bar: #89929a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 76px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Overpass,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1 {
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.w {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.band {
+  padding: clamp(48px, 7vw, 88px) max(5vw, 16px);
+}
+.lead {
+  color: var(--dim);
+  max-width: 62ch;
+  margin-top: 12px;
+}
+.dim {
+  color: var(--dim);
+}
+small {
+  font-size: 14px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 0 max(5vw, 16px);
+}
+header .w {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 60px;
+}
+header a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 0;
+  white-space: nowrap;
+}
+header a:hover {
+  text-decoration: underline;
+}
+header a:first-child {
+  margin-right: auto;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+#theme {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 -11px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+#theme:hover {
+  background: var(--soft);
+}
+
+.hero {
+  background: linear-gradient(var(--sky), var(--sky2) 80%);
+  position: relative;
+  padding: clamp(32px, 5vw, 60px) max(5vw, 16px) 0;
+  overflow: hidden;
+}
+.hero p {
+  max-width: 54ch;
+  margin-top: 14px;
+  font-size: 18px;
+}
+.scene {
+  position: relative;
+  margin-top: clamp(16px, 3vw, 32px);
+  height: clamp(228px, 27vw, 318px);
+}
+.hills {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  width: 100vw;
+  height: 78%;
+  transform: translateX(-50%);
+}
+.verge,
+.road {
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+.verge {
+  bottom: 56px;
+  height: 34px;
+  background: var(--verge);
+}
+.road {
+  bottom: 0;
+  height: 58px;
+  background: var(--road);
+}
+.road::after {
+  content: "";
+  position: absolute;
+  inset: 27px 0 auto;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 62px);
+  opacity: 0.85;
+}
+.stones {
+  position: absolute;
+  inset: auto 0 70px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 2vw, 26px);
+  align-items: end;
+}
+.stones button {
+  border: 0;
+  padding: 0;
+  text-align: center;
+  height: clamp(108px, 15vw, 158px);
+  border-radius: 50% 50% 3px 3px/36% 36% 3px 3px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 88%, #0002 88%), linear-gradient(var(--yel) 0 48%, #fff 48%);
+  color: #1b1f23;
+  box-shadow: 7px 5px 0 -1px #0003;
+  transition: height 0.25s;
+  display: grid;
+  grid-template-rows: 48% 1fr;
+  padding-right: 11%;
+}
+.stones button:hover {
+  height: clamp(114px, 15.8vw, 168px);
+}
+.stones button[aria-selected="true"] {
+  height: clamp(124px, 17.6vw, 188px);
+}
+.stones b {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1;
+  align-self: end;
+  padding-bottom: 2px;
+}
+.stones span {
+  align-self: center;
+  font-weight: 600;
+  font-size: clamp(13px, 1.35vw, 16px);
+  line-height: 1.2;
+  padding: 0 3px;
+}
+.stones i {
+  display: none;
+  font-style: normal;
+}
+.car {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: calc(100% / 6);
+  text-align: center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.car svg {
+  width: clamp(48px, 7vw, 78px);
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+#phase {
+  padding-block: clamp(32px, 4vw, 52px) clamp(48px, 7vw, 88px);
+}
+.ph {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+}
+.ph + p {
+  max-width: 68ch;
+  margin-top: 10px;
+  font-size: 18px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 30px;
+}
+.cols li,
+.side li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.cols h3 {
+  margin-bottom: 10px;
+}
+.cols li small {
+  display: block;
+  color: var(--dim);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  margin-top: 28px;
+}
+.btn {
+  border: 0;
+  background: var(--yel);
+  color: #1b1f23;
+  font-weight: 800;
+  min-height: 44px;
+  padding: 9px 18px 7px;
+  border-radius: 6px;
+}
+.btn:hover {
+  background: #ffd52e;
+}
+
+.alt {
+  background: var(--soft);
+}
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 6px 40px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.route:first-child {
+  border: 0;
+}
+.bar {
+  position: relative;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%);
+  border-right: 1px solid var(--line);
+}
+.bar i {
+  position: absolute;
+  top: 5px;
+  height: 20px;
+  left: 0;
+  background: var(--bar);
+  border-radius: 0 3px 3px 0;
+}
+.bar i + i {
+  background: repeating-linear-gradient(115deg, var(--dim) 0 3px, transparent 3px 7px);
+}
+.route.main .bar i {
+  background: var(--yel) !important;
+}
+.route.main .bar i + i {
+  background: repeating-linear-gradient(115deg, var(--yel) 0 4px, transparent 4px 7px) !important;
+}
+.axis {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.axis div:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+.side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  margin-top: 34px;
+}
+.side article {
+  display: flex;
+  flex-direction: column;
+}
+.side p {
+  margin: 8px 0 16px;
+  color: var(--dim);
+}
+.side ol {
+  flex: 1;
+}
+.side li {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.side li em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.side li.y {
+  font-weight: 600;
+}
+.side li.y em {
+  background: var(--yel);
+  color: #1b1f23;
+  padding: 3px 8px 0;
+  border-radius: 4px;
+  align-self: start;
+}
+.side article > a {
+  margin-top: 14px;
+}
+
+.six {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0 52px;
+}
+.six > * {
+  background: var(--c);
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 14px 12px;
+  min-height: 176px;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: inset 7px 0 0 #0003;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.six small {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.six a:hover {
+  text-decoration: underline;
+}
+.find {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 12px;
+}
+.find input,
+.find select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--dim);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 3px 14px 0;
+  font-size: 16px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+.chips button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: none;
+  border-radius: 6px;
+  padding: 4px 14px 2px;
+  font-weight: 600;
+}
+.chips button:hover {
+  border-color: var(--dim);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.chips span {
+  opacity: 0.7;
+  font-weight: 400;
+  margin-left: 5px;
+}
+#list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin-top: 10px;
+}
+#list li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 2px 10px;
+  overflow-wrap: anywhere;
+}
+#list li > small {
+  color: var(--dim);
+  padding-top: 2px;
+}
+#list a {
+  font-weight: 600;
+  color: inherit;
+  text-decoration-color: var(--dim);
+}
+#list a:hover {
+  color: var(--link);
+}
+#list b {
+  font-weight: 600;
+}
+#list div small {
+  display: block;
+  color: var(--dim);
+}
+#list mark {
+  background: var(--yel);
+  color: #1b1f23;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 6px 0;
+  border-radius: 3px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+#more {
+  margin-top: 22px;
+}
+
+.how {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 88px);
+}
+.steps {
+  margin-top: 22px;
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 600;
+}
+.steps li::before {
+  content: counter(s);
+  font-weight: 800;
+  min-width: 1.2em;
+}
+.rules li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.rules {
+  margin-top: 22px;
+}
+.q {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 48px;
+  margin: 28px 0 22px;
+}
+.q li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.q li b {
+  font-weight: 800;
+}
+footer {
+  background: #2b3035;
+  color: #fff;
+  padding: 36px max(5vw, 16px);
+}
+footer .w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  justify-content: space-between;
+}
+footer a {
+  color: var(--yel);
+}
+
+@media (min-width: 760px) {
+  .stones i {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  .cols,
+  .side {
+    grid-template-columns: 1fr;
+  }
+  .six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .six > * {
+    min-height: 140px;
+  }
+  .q {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 680px) {
+  #list,
+  .how,
+  .q,
+  .route,
+  .axis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axis div:first-child {
+    display: none;
+  }
+  .six {
+    grid-template-columns: 1fr 1fr;
+  }
+  header .w {
+    gap: 14px;
+  }
+  header a:first-child {
+    font-size: 16px;
+  }
+  header a:nth-child(2),
+  header a:nth-child(n + 5) {
+    display: none;
+  }
+  .find {
+    grid-template-columns: minmax(0, 1fr) 130px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.build {
+  margin-bottom: 26px;
+}
+.bars {
+  margin-top: 26px;
+}
+.next {
+  margin-top: clamp(48px, 6vw, 76px);
+}
+.find {
+  margin-top: 22px;
+}
+.after {
+  margin-top: 18px;
+}
+
+/* Show the icon of the theme you would switch to. */
+#theme .sun,
+:root[data-theme="dark"] #theme .moon {
+  display: none;
+}
+:root[data-theme="dark"] #theme .sun {
+  display: inline;
+}
