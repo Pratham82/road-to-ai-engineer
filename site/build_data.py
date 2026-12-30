@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Build site/index.html from site/template.html and the repo's Markdown.
+"""Write site/src/data.json from the repo's Markdown.
 
 The resource library and the interview topics are read from the Markdown files,
 so links added there (by hand or by the Link Vault sync) show up on the next
-build. Phase and track copy lives in template.html. Standard library only.
-
-    python3 site/build.py
+build. Phase and track copy lives in src/content.ts. Standard library only.
+Runs by itself before `npm run dev` and `npm run build`.
 """
 import json
 import re
@@ -15,13 +14,29 @@ from urllib.parse import urlparse
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-SOURCES = [
+# Read first, in this order: when a link appears twice, the first one wins.
+MAIN = [
     "courses.md",
     "playlists.md",
     "resources.md",
     "resources/math-for-ai.md",
     "resources/ai-learning-courses.md",
 ]
+NOT_RESOURCES = {"README.md", "CLAUDE.md", "AGENTS.md"}
+
+
+def sources():
+    """MAIN, then every other Markdown file that can hold learning links."""
+    found = [
+        *ROOT.glob("*.md"),
+        *ROOT.glob("resources/**/*.md"),
+        *ROOT.glob("roadmaps/**/*.md"),
+        *ROOT.glob("study-tracker/docs/*.md"),
+    ]
+    paths = sorted(p.relative_to(ROOT).as_posix() for p in found)
+    return MAIN + [p for p in paths if p not in MAIN and p not in NOT_RESOURCES]
+
+
 LINK = re.compile(r"\[((?:\\.|[^\[\]\\])+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)")
 # Interview sections that are about the repo owner, not the reader.
 PERSONAL = ("Personal projects", "Certifications", "Behavioral")
@@ -43,6 +58,9 @@ def topic(title, heads, path):
         for key, pattern in TOPICS:
             if re.search(pattern, text, re.I):
                 return key
+    for key, pattern in TOPICS:
+        if re.search(pattern, Path(path).stem.replace("-", " "), re.I):
+            return key
     return "general"
 
 
@@ -139,23 +157,51 @@ def items_in(path):
             }
 
 
+def other_links(path):
+    """Links outside bullet lists (tables, paragraphs, bare URLs), for a last pass."""
+    head = ""
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        if m := re.match(r"#{1,6} (.+)", line):
+            head = re.sub(r"^(Step|Phase) \d+\W+|\s*\([^)]*\)$", "", plain(m[1]))
+        # Skip where a link was found: that is a credit, not a resource.
+        line = re.split(r"(?:saved|curated|personalized) from\b", line, flags=re.I)[0]
+        for m in LINK.finditer(line):
+            title, url = plain(m[1]), m[2]
+            if not url.startswith("http"):
+                continue
+            after = plain(re.split(r"[|·\[]", line[m.end():])[0]).strip(" :—.,()")
+            if after.count("(") != after.count(")"):  # cut out of a longer sentence
+                after = ""
+            if re.fullmatch(r"[a-z][^./]*", title):  # "course site" says little alone
+                title = f"{head.split(',')[0]}: {title}"
+            yield {"t": title, "n": after or head, "u": url, "heads": [head, ""]}
+        for url in re.findall(r"https?://[^\s<>()\[\]|`\"']+", LINK.sub("", line)):
+            url = url.rstrip(".,;:*_")
+            yield {"t": re.sub(r"^https?://(www\.)?|/$", "", url), "n": head, "u": url, "heads": [head, ""]}
+
+
 def library():
     seen, titles, out = {}, set(), []
-    for path in SOURCES:
-        for it in items_in(path):
-            heads = it.pop("heads")
-            short = re.sub(r"\W+", "", it["t"].lower())
-            key = url_key(it["u"]) if it["u"] else short
-            if key in seen or (not it["u"] and short in titles):
-                old = seen.get(key)
-                if old and not old["n"]:
-                    old["n"] = it["n"]
-                continue
-            titles.add(short)
-            it["k"] = kind(it["u"], heads, path)
-            it["p"] = topic(it["t"], heads, path)
-            seen[key] = it
-            out.append({k: v for k, v in it.items() if v or k in "tnu"})
+    main = [(path, it) for path in MAIN for it in items_in(path)]
+    rest = [(path, it) for path in sources() for it in other_links(path)]
+    for path, it in main + rest:
+        heads = it.pop("heads")
+        short = re.sub(r"\W+", "", it["t"].lower())
+        key = url_key(it["u"]) if it["u"] else short
+        if "Pratham82/road-to-ai-engineer" in it["u"]:
+            continue
+        if key in seen or (not it["u"] and short in titles):
+            old = seen.get(key)
+            if old and not old["n"]:
+                old["n"] = it["n"]
+            continue
+        titles.add(short)
+        it["k"] = kind(it["u"], heads, path)
+        it["p"] = topic(it["t"], heads, path)
+        seen[key] = it
+        for extra in it.get("x", []):
+            seen.setdefault(url_key(extra["u"]), it)
+        out.append(it)
     # A book listed by name and again with a link: keep one, with the link.
     books = {}
     for it in out:
@@ -163,7 +209,19 @@ def library():
             name = re.sub(r"\W+", "", re.sub(r"\s*\([^)]*\.\w+[^)]*\)| by .*", "", it["t"]).lower())
             if name not in books or (it["u"] and not books[name]["u"]):
                 books[name] = it
-    return [i for i in out if i["k"] != "Book" or any(i is b for b in books.values())]
+    kept = [i for i in out if i["k"] != "Book" or any(i is b for b in books.values())]
+    return [
+        {
+            "title": i["t"],
+            "note": i["n"],
+            "url": i["u"],
+            "kind": i["k"],
+            "topic": i["p"],
+            "extra": [{"title": x["t"], "url": x["u"]} for x in i.get("x", [])],
+            "added": i.get("new", ""),
+        }
+        for i in kept
+    ]
 
 
 def interview():
@@ -173,21 +231,24 @@ def interview():
         name = plain(block.splitlines()[0])
         count = len(re.findall(r"^\s*- \[[ x]\]", block, flags=re.M))
         if count and not name.startswith(PERSONAL):
-            out.append({"t": name.replace(" (your edge)", ""), "c": count})
+            out.append({"title": name.replace(" (your edge)", ""), "count": count})
     return out
 
 
 def last_updated():
-    cmd = ["git", "log", "-1", "--format=%cs", "--", *SOURCES]
+    """Date of the last commit that touched a source file, or "" without full git history."""
+    shallow = ["git", "rev-parse", "--is-shallow-repository"]
+    if subprocess.run(shallow, cwd=ROOT, capture_output=True, text=True).stdout.strip() != "false":
+        return ""  # a shallow clone (Vercel, unless VERCEL_DEEP_CLONE is set) gives a wrong date
+    cmd = ["git", "log", "-1", "--format=%cs", "--", *sources()]
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
 def main():
     data = {"library": library(), "interview": interview(), "updated": last_updated()}
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    html = (SITE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
-    (SITE / "index.html").write_text(html, encoding="utf-8")
-    print(f"{len(data['library'])} resources, {sum(i['c'] for i in data['interview'])} interview questions")
+    blob = json.dumps(data, ensure_ascii=False, indent=1)
+    (SITE / "src/data.json").write_text(blob + "\n", encoding="utf-8")
+    print(f"{len(data['library'])} resources, {sum(i['count'] for i in data['interview'])} interview questions")
 
 
 if __name__ == "__main__":
