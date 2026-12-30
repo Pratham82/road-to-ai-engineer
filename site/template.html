@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road to AI Engineer</title>
+<meta name="claude:search" content="A website for a learning roadmap from software engineer to AI engineer. Pick a phase on an illustrated road with milestone stones to see what to learn, build and check, compare routes by length, follow side courses, and search a library of courses, videos, books and repos.">
+<meta name="description" content="A phase-by-phase roadmap from software engineer to AI engineer, with side tracks and a searchable library of courses, videos, books and repos.">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#15181b);--ink:light-dark(#1b1f23,#eef0f1);--dim:light-dark(#565d64,#a7afb6);--line:light-dark(#dfe2e4,#33393f);--soft:light-dark(#f4f4f1,#1e2226);
+--sky:light-dark(#c4e3f4,#132636);--sky2:light-dark(#eef8fd,#28465a);--far:light-dark(#a9cfe0,#23404f);--near:light-dark(#7fb0c6,#1b3340);--verge:light-dark(#e4d3a6,#4a432f);--road:light-dark(#3a3f44,#0c0e10);
+--yel:#f7c600;--red:light-dark(#c92a20,#ff7a6e);--link:light-dark(#0b5a86,#8accef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.25;font-weight:800}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+.w{max-width:1160px;margin-inline:auto}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
+.lead{color:var(--dim);max-width:62ch;margin-top:12px}
+.dim{color:var(--dim)}small{font-size:14px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header .w{display:flex;align-items:center;gap:22px;height:60px}
+header a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:12px 0;white-space:nowrap}
+header a:hover{text-decoration:underline}
+header a:first-child{margin-right:auto;font-weight:800;font-size:17px}
+
+#theme{flex:none;width:44px;height:44px;margin:0 -11px;border:0;border-radius:6px;background:none;display:grid;place-items:center}
+#theme:hover{background:var(--soft)}
+
+.hero{background:linear-gradient(var(--sky),var(--sky2) 80%);position:relative;padding:clamp(32px,5vw,60px) max(5vw,16px) 0;overflow:hidden}
+.hero p{max-width:54ch;margin-top:14px;font-size:18px}
+.scene{position:relative;margin-top:clamp(16px,3vw,32px);height:clamp(228px,27vw,318px)}
+.hills{position:absolute;left:50%;bottom:56px;width:100vw;height:78%;transform:translateX(-50%)}
+.verge,.road{position:absolute;left:50%;width:100vw;transform:translateX(-50%)}
+.verge{bottom:56px;height:34px;background:var(--verge)}
+.road{bottom:0;height:58px;background:var(--road)}
+.road::after{content:"";position:absolute;inset:27px 0 auto;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 62px);opacity:.85}
+.stones{position:absolute;inset:auto 0 70px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,26px);align-items:end}
+.stones button{border:0;padding:0;text-align:center;height:clamp(108px,15vw,158px);border-radius:50% 50% 3px 3px/36% 36% 3px 3px;overflow:hidden;background:linear-gradient(90deg,transparent 88%,#0002 88%),linear-gradient(var(--yel) 0 48%,#fff 48%);color:#1b1f23;box-shadow:7px 5px 0 -1px #0003;transition:height .25s;display:grid;grid-template-rows:48% 1fr;padding-right:11%}
+.stones button:hover{height:clamp(114px,15.8vw,168px)}
+.stones button[aria-selected=true]{height:clamp(124px,17.6vw,188px)}
+.stones b{font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1;align-self:end;padding-bottom:2px}
+.stones span{align-self:center;font-weight:600;font-size:clamp(13px,1.35vw,16px);line-height:1.2;padding:0 3px}
+.stones i{display:none;font-style:normal}
+.car{position:absolute;bottom:20px;left:0;width:calc(100%/6);text-align:center;transition:transform .7s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.car svg{width:clamp(48px,7vw,78px);display:inline-block;vertical-align:bottom}
+
+#phase{padding-block:clamp(32px,4vw,52px) clamp(48px,7vw,88px)}
+.ph{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+.ph+p{max-width:68ch;margin-top:10px;font-size:18px}
+.cols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:30px}
+.cols li,.side li{padding:9px 0;border-top:1px solid var(--line)}
+.cols h3{margin-bottom:10px}
+.cols li small{display:block;color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.btn{border:0;background:var(--yel);color:#1b1f23;font-weight:800;min-height:44px;padding:9px 18px 7px;border-radius:6px}
+.btn:hover{background:#ffd52e}
+
+.alt{background:var(--soft)}
+.route{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 40px;padding:20px 0;border-top:1px solid var(--line);align-items:center}
+.route:first-child{border:0}
+.bar{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.bar i{position:absolute;top:5px;height:20px;left:0;background:var(--road);border-radius:0 3px 3px 0}
+:root[data-theme=dark] .bar i{background:#89929a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#89929a}}
+.bar i+i{background:repeating-linear-gradient(115deg,var(--dim) 0 3px,transparent 3px 7px)}
+.route.main .bar i{background:var(--yel)!important}
+.route.main .bar i+i{background:repeating-linear-gradient(115deg,var(--yel) 0 4px,transparent 4px 7px)!important}
+.axis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;font-size:14px;color:var(--dim)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:34px}
+.side article{display:flex;flex-direction:column}
+.side p{margin:8px 0 16px;color:var(--dim)}
+.side ol{flex:1}
+.side li{display:flex;gap:12px;justify-content:space-between}
+.side li em{font-style:normal;font-size:14px;color:var(--dim);white-space:nowrap}
+.side li.y{font-weight:600}.side li.y em{background:var(--yel);color:#1b1f23;padding:3px 8px 0;border-radius:4px;align-self:start}
+.side article>a{margin-top:14px}
+
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:30px 0 52px}
+.six>*{background:var(--c);color:#fff;text-decoration:none;padding:16px 14px 12px;min-height:176px;border-radius:3px 6px 6px 3px;box-shadow:inset 7px 0 0 #0003;padding-left:20px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.2}
+.six small{font-weight:600;line-height:1.3}
+.six a:hover{text-decoration:underline}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px}
+.find input,.find select{width:100%;height:48px;border:1px solid var(--dim);border-radius:6px;background:var(--bg);padding:3px 14px 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chips button{min-height:44px;border:1px solid var(--line);background:none;border-radius:6px;padding:4px 14px 2px;font-weight:600}
+.chips button:hover{border-color:var(--dim)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips span{opacity:.7;font-weight:400;margin-left:5px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:10px}
+#list li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 10px;overflow-wrap:anywhere}
+#list li>small{color:var(--dim);padding-top:2px}
+#list a{font-weight:600;color:inherit;text-decoration-color:var(--dim)}#list a:hover{color:var(--link)}
+#list b{font-weight:600}
+#list div small{display:block;color:var(--dim)}
+#list mark{background:var(--yel);color:#1b1f23;font-size:13px;font-weight:600;padding:3px 6px 0;border-radius:3px;margin-left:6px;white-space:nowrap}
+#more{margin-top:22px}
+
+.how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.steps{margin-top:22px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;font-weight:600}
+.steps li::before{content:counter(s);font-weight:800;min-width:1.2em}
+.rules li{padding:12px 0;border-top:1px solid var(--line)}
+.rules{margin-top:22px}
+.q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin:28px 0 22px}
+.q li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}
+.q li b{font-weight:800}
+footer{background:#2b3035;color:#fff;padding:36px max(5vw,16px)}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--yel)}
+
+@media(min-width:760px){.stones i{display:block}}
+@media(max-width:900px){.cols,.side{grid-template-columns:1fr}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.six>*{min-height:140px}.q{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){#list,.how,.q,.route,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.six{grid-template-columns:1fr 1fr}header .w{gap:14px}header a:first-child{font-size:16px}header a:nth-child(2),header a:nth-child(n+5){display:none}.find{grid-template-columns:minmax(0,1fr) 130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav class="w" aria-label="Main">
+<a href="#top">Road to AI Engineer</a><a href="#top">Phases</a><a href="#routes">Routes</a><a href="#library">Library</a><a href="#interview">Interview</a><a href="https://github.com/Pratham82/road-to-ai-engineer">GitHub</a>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path id="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav></header>
+<main>
+<section class="hero" id="top"><div class="w">
+<h1>Road to AI Engineer</h1>
+<p>For people who can already code but are new to machine learning. Start at phase 0 and take the phases in order. Pick a stone to see what each one asks of you.</p>
+<div class="scene">
+<svg class="hills" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 130C130 60 240 50 360 105S600 160 730 80 980 20 1200 110V240H0Z"/><path fill="var(--near)" d="M0 190C160 120 300 150 450 185S760 130 900 165 1090 200 1200 150V240H0Z"/></svg>
+<div class="verge"></div><div class="road"></div>
+<div class="stones" role="tablist" aria-label="Roadmap phases" id="stones"></div>
+<div class="car" id="car" aria-hidden="true"><svg viewBox="0 0 78 34"><path fill="#d9362b" d="M4 25V17q0-4 5-5l9-1 9-8q2-2 6-2h15q4 0 7 3l8 8 8 2q5 1 5 6v5z"/><path fill="#a5231a" d="M4 20h72v5H4z"/><path fill="#cfeaf6" d="M23 11l7-6q1-1 3-1h6v7zM42 4h6q3 0 5 2l5 5H42z"/><circle cx="20" cy="26" r="7" fill="#15181b"/><circle cx="59" cy="26" r="7" fill="#15181b"/><circle cx="20" cy="26" r="3" fill="#c9ced2"/><circle cx="59" cy="26" r="3" fill="#c9ced2"/><path fill="#ffe27a" d="M72 14l3 1q1 1 1 4h-4z"/></svg></div>
+</div></div></section>
+<section class="band" id="phase" role="tabpanel" aria-live="polite" tabindex="-1"><div class="w" id="panel"></div></section>
+
+<section class="band alt" id="routes"><div class="w">
+<h2>Four routes, by length</h2>
+<p class="lead">The phases above are the main route. The others suit a tighter deadline, an agent-focused role, or a degree-style pace. Hatched bars show the slower end of an estimate.</p>
+<div id="bars" style="margin-top:26px"></div>
+<div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>6</span><span>12</span><span>18</span><span>24 months</span></div></div>
+<h2 style="margin-top:clamp(48px,6vw,76px)">Side roads worth taking</h2>
+<p class="lead">Optional courses that run beside the main phases and replace none of them. Marked steps are the short version.</p>
+<div class="side" id="side"></div>
+</div></section>
+
+<section class="band" id="library"><div class="w">
+<h2>If you only use six things</h2>
+<p class="lead">One resource per area. With projects and the official docs, these cover the foundation without overlapping courses.</p>
+<div class="six" id="six"></div>
+<h2>The library</h2>
+<p class="lead" id="count"></p>
+<div class="find" style="margin-top:22px"><input id="search" type="search" placeholder="Search titles and notes" aria-label="Search the library"><select id="type" aria-label="Type of resource"></select></div>
+<div class="chips" id="topics" role="group" aria-label="Topic"></div>
+<small class="dim" id="shown" role="status"></small>
+<ul id="list"></ul>
+<button class="btn" id="more"></button>
+</div></section>
+
+<section class="band alt" id="how"><div class="w how">
+<div><h2>How to study each phase</h2>
+<p class="lead">Books are the main source. Courses are guided demonstrations.</p>
+<ol class="steps"><li>Read the book chapter.</li><li>Watch the lecture only if a concept isn’t clear.</li><li>Implement the algorithm or model yourself.</li><li>Build a project.</li><li>Write a short note explaining the concept.</li></ol></div>
+<div><h2>What keeps you on the road</h2>
+<ul class="rules"><li><b>Learn math for intuition, not proofs.</b> You need enough to debug and tune, not to derive from scratch.</li><li><b>Don’t jump to deep learning.</b> Regression, trees and the bias-variance trade-off are the foundation.</li><li><b>Go deep through projects.</b> Build something concrete and learn what it demands.</li><li><b>Ship in public.</b> The portfolio is the hiring signal.</li></ul>
+<p style="margin-top:18px"><a href="https://github.com/Pratham82/road-to-ai-engineer/blob/master/roadmaps/community-study-approaches.md">How three others studied ML</a></p></div>
+</div></section>
+
+<section class="band" id="interview"><div class="w">
+<h2 id="qh">Interview questions</h2>
+<p class="lead">Work through a topic after you finish the matching phase. Aim for a 60 to 90 second spoken answer: intuition, then mechanism, then an example you built.</p>
+<ul class="q" id="q"></ul>
+<a href="https://github.com/Pratham82/road-to-ai-engineer/blob/master/study-tracker/interview-prep/README.md">Open the question bank</a>
+</div></section>
+</main>
+<footer><div class="w"><span>Road to AI Engineer. <span id="upd"></span></span><a href="https://github.com/Pratham82/road-to-ai-engineer">Read or fork the notes on GitHub</a></div></footer>
+
+<script>
+{
+const DATA=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const repo='https://github.com/Pratham82/road-to-ai-engineer/blob/master/roadmaps/',core=repo+'personalized-ml-dl-ai/';
+const yt='https://www.youtube.com/playlist?list=';
+// Resources: [title, note, url]
+const phases=[
+{s:'Python for AI',w:'1–2',f:core+'phase-0-python-for-ai.md',d:'A quick refresh so Python and the data stack never slow you down later. Skip whatever already feels familiar.',
+ learn:['Type hints, generators, decorators, dataclasses','Virtual environments and packaging (Poetry or Rye)','asyncio, APIs, JSON and tool-calling patterns','NumPy, Pandas, Matplotlib','Jupyter notebooks'],
+ use:[['Python for Everybody','Course. Skim the advanced sections only.'],['Python Tricks','Book, for reference'],['Effective Python','Book, for reference']],
+ done:['Work in a notebook without looking up basic syntax','Explain which loop a vectorized operation replaces, and why it is faster','Set up an environment and packages without thinking about it']},
+{s:'Math foundations',w:'5–7',t:'math',f:core+'phase-1-math-foundations.md',d:'Enough intuition to see why an algorithm works. Learn it visually first, then formally, in this order.',
+ learn:['Statistics and probability: distributions, variance, Bayes','Linear algebra: vectors, matrices, eigenvectors','Calculus: derivatives, gradients, the chain rule','ML math: loss functions, gradient descent, bias-variance'],
+ use:[['3Blue1Brown: Essence of Linear Algebra','Watch first, then Essence of Calculus',yt+'PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab'],['Khan Academy: Statistics & Probability','Free, about 50 hours','https://www.khanacademy.org/math/statistics-probability'],['Mathematics for ML Specialization','Imperial College London, Coursera','https://www.coursera.org/specializations/mathematics-machine-learning'],['Mathematics for Machine Learning','Book, free PDF','https://mml-book.com']],
+ build:'A full exploratory analysis of a real dataset in Pandas.',
+ done:['Explain gradient descent with an actual derivative','Multiply two small matrices by hand and say what it means','Explain the bias-variance trade-off in your own words']},
+{s:'Classical ML',w:'8–10',t:'ml',f:core+'phase-2-classical-ml.md',d:'Pick an algorithm for a dataset, train it, and work out why it underperforms. The diagnosis matters most.',
+ learn:['Linear, polynomial and logistic regression','Decision trees, random forests, XGBoost','K-means and PCA','Regularization and cross-validation','Precision, recall, F1, ROC-AUC, and when each matters'],
+ use:[['Machine Learning Specialization','Andrew Ng, Coursera','https://www.coursera.org/specializations/machine-learning-introduction'],['StatQuest','For algorithms that feel rushed elsewhere','https://www.youtube.com/@statquest'],['Hands-On Machine Learning','Book by Aurélien Géron. Work through it alongside Ng.'],['An Introduction to Statistical Learning','Book, free PDF','https://www.statlearning.com/']],
+ build:'Two or three Kaggle datasets, full pipeline each: Titanic, House Prices, then one with class imbalance.',
+ done:['Read a confusion matrix and say what is wrong with the model','Explain an overfit and choose a fix','Justify your algorithm for a given dataset']},
+{s:'Deep learning',w:'12–16',t:'dl',f:core+'phase-3-deep-learning.md',d:'The most important phase. Understand how networks learn, then spend your extra time on transformers.',
+ learn:['Backpropagation, activations, losses, optimizers','PyTorch: tensors, autograd, training loops','CNNs and transfer learning, kept brief','Transformers: self-attention, positional encoding, and why decoder-only won'],
+ use:[['Practical Deep Learning for Coders','fast.ai, free. The main course.','https://course.fast.ai/'],['Neural Networks: Zero to Hero','Andrej Karpathy. Don’t skip it.',yt+'PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ'],['The Illustrated Transformer','Read before Karpathy’s GPT video','https://jalammar.github.io/illustrated-transformer/'],['Dive into Deep Learning','Book, free and interactive','https://d2l.ai']],
+ build:'Backprop from scratch in NumPy, the same model in PyTorch, then Karpathy’s GPT with your own extension.',
+ done:['Derive backprop for a two-layer network by hand','Explain geometrically what self-attention computes','Debug a training loop that hits NaN or won’t converge']},
+{s:'Applied AI and LLMs',w:'6–8',t:'llm',f:core+'phase-4-applied-ai-eng.md',d:'Where the theory turns into something you can ship, and where your existing engineering skills come back in.',
+ learn:['Tokenization, embeddings, context windows','Sampling and KV caching','Fine-tuning with LoRA and QLoRA, and when it beats prompting','RAG: chunking, embedding, retrieval quality','Evaluation against a labeled set','Tool calling and basic agent loops'],
+ use:[['Hugging Face LLM Course','Free and hands-on','https://huggingface.co/learn/llm-course'],['DeepLearning.AI short courses','LangChain, advanced RAG, fine-tuning','https://www.deeplearning.ai'],['NLP with Transformers','Book by Tunstall, von Werra and Wolf'],['Designing Machine Learning Systems','Book by Chip Huyen']],
+ build:'The capstone: a RAG app on your own FastAPI backend, deployed on AWS, with a real evaluation set.',
+ done:['Find out why RAG returns irrelevant chunks, and fix it','Choose between fine-tuning, prompting and RAG for a problem','Walk an interviewer through your live capstone']},
+{s:'Agents in production',w:'10–15',t:'agents',opt:1,f:repo+'agent-engineering-roadmap.md',d:'An optional specialization for agent roles. Reliability and evaluation matter more here than multi-agent demos.',
+ learn:['LangGraph, CrewAI and AutoGen concepts','Eval harnesses, replay, prompt regression tests','Observability, fallbacks, prompt-injection defense','Docker, queues, Redis, caching'],
+ use:[['LangGraph docs','Workflows and orchestration','https://langchain-ai.github.io/langgraph/'],['LangSmith docs','Tracing and evals','https://docs.smith.langchain.com/'],['AI Agents From Scratch','Reference repo','https://github.com/pguso/ai-agents-from-scratch'],['Learn Harness Engineering','Why capable agents still fail','https://walkinglabs.github.io/learn-harness-engineering/en/']],
+ build:'In order: tool-using assistant, RAG chatbot, research analyst agent, evaluation harness, production-ready agent.',
+ done:['Publish a project and a write-up for every phase from 1 on','Walk through an agent’s architecture, failure modes and evals']}];
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+const icon=()=>{const d=isDark();$('sun').style.display=d?'':'none';$('moon').style.display=d?'none':'';$('theme').ariaLabel=$('theme').title=`Switch to ${d?'light':'dark'} mode`};
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
+const themeObs=new MutationObserver(icon);themeObs.observe(root,{attributeFilter:['data-theme']});
+sys.onchange=icon;icon();
+const li=(a,f=esc)=>a.map(x=>`<li>${f(x)}</li>`).join('');
+const ln=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+$('stones').innerHTML=phases.map((p,i)=>`<button role="tab" id="p${i}" aria-controls="phase" aria-label="Phase ${i}: ${esc(p.s)}, ${p.w} weeks"><b>${i}</b><span><i>${esc(p.s)}</i>${p.w} wk</span></button>`).join('');
+const tabs=[...$('stones').children];
+const pick=n=>{const p=phases[n];
+ tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
+ $('car').style.transform=`translateX(${n*100}%)`;
+ $('phase').setAttribute('aria-labelledby','p'+n);
+ const c=p.t&&DATA.library.filter(r=>r.p===p.t).length;
+ $('panel').innerHTML=`<div class="ph"><h2>${esc(p.s)}</h2><span class="dim">Phase ${n}, ${p.w} weeks${p.opt?', optional':''}</span></div><p>${esc(p.d)}</p>
+<div class="cols"><div><h3>Learn</h3><ul>${li(p.learn)}</ul></div><div><h3>Use</h3><ul>${li(p.use,([t,s,u])=>ln(u,t)+`<small>${esc(s)}</small>`)}</ul></div><div>${p.build?`<h3>Build</h3><p style="margin-bottom:26px">${esc(p.build)}</p>`:''}<h3>Move on when you can</h3><ul>${li(p.done)}</ul></div></div>
+<div class="acts">${c?`<button class="btn" id="go">See all ${c} resources</button>`:''}${ln(p.f,'Read the full phase notes')}</div>`;
+ if(c)$('go').onclick=()=>{st.p=p.t;st.all=0;$('search').value='';$('type').value='';draw();$('topics').scrollIntoView({block:'center'})}};
+$('stones').onclick=e=>{const b=e.target.closest('button');if(b)pick(tabs.indexOf(b))};
+$('stones').onkeydown=e=>{const n=tabs.indexOf(document.activeElement),m={ArrowRight:(n+1)%6,ArrowLeft:(n+5)%6,Home:0,End:5}[e.key];if(m!=null){e.preventDefault();pick(m);tabs[m].focus()}};
+
+$('bars').innerHTML=[
+['The main route','7.5–10 months',7.5,10,'Phases 0 to 4 above, at 8 to 10 hours a week. Phase 5 adds 10 to 15 weeks.',core+'README.md',1],
+['Fast track','4 months',4,4,'For senior engineers: foundations, LLM orchestration, RAG and agents, then deployment.',repo+'ai-engineer-roadmap.md'],
+['Agent engineering','About 42 weeks',9.7,9.7,'Starts from never having built an agent, at about 5 hours a week. One public project per phase.',repo+'agent-engineering-roadmap.md'],
+['Full curriculum','18–24 months',18,24,'Structured like a degree. Adds computer vision, NLP, MLOps, infrastructure and papers.',repo+'full-curriculum-18-24mo.md']
+].map(([t,w,a,b,d,u,m])=>`<div class="route${m?' main':''}"><div><h3>${ln(u,t)}</h3><small class="dim">${d}</small></div><div><b>${w}</b><div class="bar"><i style="width:${a/.24}%"></i>${b>a?`<i style="left:${a/.24}%;width:${(b-a)/.24}%"></i>`:''}</div></div></div>`).join('');
+
+$('side').innerHTML=[
+['Stanford AI Agents','Joins after phase 2 and leads to CS 329Z, the main course.',repo+'stanford-agents-track.md',[['CS224N: NLP with Deep Learning','Core',1],['CS224U: Natural Language Understanding','Optional'],['CS 329Z: Engineering AI Agents','Core',1],['CS224V: Agentic AI','Optional'],['CS336: Language Modeling from Scratch','Optional']]],
+['Harvard CS50 AI','Joins after phase 0. Covers classical AI that the main phases skip.',repo+'cs50-ai-track.md',[['Week 0: Search','Take it',1],['Week 1: Knowledge','Optional'],['Week 2: Uncertainty','Take it',1],['Week 3: Optimization','Optional'],['Weeks 4–6: Learning, Neural Networks, Language','Skim']]],
+['Maths for ML','A closer look at phase 1, in the order to use the resources.',repo+'maths-for-ml.md',[['3Blue1Brown','Intuition'],['Mathematics for ML Specialization','Structure'],['Khan Academy','Statistics'],['An Introduction to Statistical Learning','ML link'],['Mathematics for Machine Learning','Final read']]]
+].map(([t,d,u,s])=>`<article><h3>${t}</h3><p>${d}</p><ol>${s.map(([a,b,y])=>`<li${y?' class="y"':''}><span>${a}</span><em>${b}</em></li>`).join('')}</ol>${ln(u,'Open the '+t+' track')}</article>`).join('');
+
+$('six').innerHTML=[['Mathematics for Machine Learning','Mathematics','#1f6a8c','https://mml-book.com'],['Hands-On Machine Learning','Machine learning, by Géron','#8c3b2a'],['Dive into Deep Learning','Deep learning','#2d3f77','https://d2l.ai'],['Build a Large Language Model (From Scratch)','LLMs, by Raschka','#6b2f5c'],['Designing Machine Learning Systems','MLOps, by Huyen','#4b5157'],['Attention Is All You Need','Transformers, paper','#7a5a00']]
+.map(([t,a,c,u])=>{const g=u?'a':'div';return`<${g} style="--c:${c}"${u?` href="${u}" target="_blank" rel="noopener"`:''}>${t}<small>${a}</small></${g}>`}).join('');
+
+const names={math:'Math',ml:'Machine learning',dl:'Deep learning',llm:'LLMs',agents:'Agents',general:'General'},st={p:'math',all:0},lib=DATA.library;
+const day=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+$('count').textContent=`${lib.length} courses, videos, books, repos and posts, sorted by the phase they help with.`;
+if(DATA.updated)$('upd').textContent=`Links last updated ${day(DATA.updated)}.`;
+$('type').innerHTML='<option value="">All types</option>'+['Course','Video','Book','Paper','Repo','Site','Post'].map(k=>`<option>${k}</option>`).join('');
+const draw=()=>{const q=$('search').value.trim().toLowerCase().split(/\s+/),k=$('type').value;
+ const hit=lib.filter(r=>(!k||r.k===k)&&q.every(w=>(r.t+' '+r.n).toLowerCase().includes(w)));
+ const res=hit.filter(r=>!st.p||r.p===st.p),cut=st.all?res:res.slice(0,20);
+ $('topics').innerHTML=[['','All'],...Object.entries(names)].map(([p,t])=>`<button data-p="${p}" id="t-${p||'all'}" aria-pressed="${p===st.p}">${t}<span>${p?hit.filter(r=>r.p===p).length:hit.length}</span></button>`).join('');
+ $('shown').textContent=res.length?`Showing ${cut.length} of ${res.length}`:'Nothing matches. Try another word, topic or type.';
+ $('list').innerHTML=cut.map(r=>`<li><small>${r.k}</small><div>${r.u?ln(r.u,r.t):`<b>${esc(r.t)}</b>`}${r.new===DATA.updated?'<mark>New</mark>':''}${r.n||r.x?`<small>${esc(r.n)}${(r.x||[]).map(x=>(r.n?' · ':'')+ln(x.u,x.t)).join('')}</small>`:''}</div></li>`).join('');
+ $('more').hidden=cut.length===res.length;$('more').textContent=`Show all ${res.length}`};
+$('topics').onclick=e=>{const b=e.target.closest('button');if(b){st.p=b.dataset.p;st.all=0;draw();$(b.id).focus()}};
+$('search').oninput=()=>{st.p='';st.all=0;draw()};
+$('type').onchange=()=>{st.all=0;draw()};
+$('more').onclick=()=>{st.all=1;draw()};
+
+$('qh').textContent=`${DATA.interview.reduce((a,i)=>a+i.c,0)} interview questions`;
+$('q').innerHTML=DATA.interview.map(i=>`<li><span>${esc(i.t)}</span><b>${i.c}</b></li>`).join('');
+pick(0);draw();
+}
+</script>
+</body>
+</html>

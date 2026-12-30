@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Build site/index.html from site/template.html and the repo's Markdown.
+
+The resource library and the interview topics are read from the Markdown files,
+so links added there (by hand or by the Link Vault sync) show up on the next
+build. Phase and track copy lives in template.html. Standard library only.
+
+    python3 site/build.py
+"""
+import json
+import re
+import subprocess
+from pathlib import Path
+from urllib.parse import urlparse
+
+SITE = Path(__file__).resolve().parent
+ROOT = SITE.parent
+SOURCES = [
+    "courses.md",
+    "playlists.md",
+    "resources.md",
+    "resources/math-for-ai.md",
+    "resources/ai-learning-courses.md",
+]
+LINK = re.compile(r"\[((?:\\.|[^\[\]\\])+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)")
+# Interview sections that are about the repo owner, not the reader.
+PERSONAL = ("Personal projects", "Certifications", "Behavioral")
+
+# First match wins, tested on the title and then on the section headings.
+TOPICS = [
+    ("agents", r"agent|harness|langgraph|langchain|crewai|\bmcp\b|model context|claude|n8n|loop engineering|pi school|langsmith"),
+    ("math", r"\bmath|algebra|calculus|probabilit|statistics|derivative|integrals|\blimits\b|3blue1brown — ess"),
+    ("llm", r"llm|language model|language understanding|transformer|\brag\b|retrieval|prompt|\bgpt|\bnlp\b|fine-?tun|lora|\bbert\b|attention is|generative ai|genai|reasoning model|reasoning from|inference|foundation models|openai|pinecone|unsloth|braintrust"),
+    ("dl", r"deep learning|neural|pytorch|vision|deep generative|diffusion|tinyml|karpathy|howard|\bcuda|zero to hero"),
+    ("ml", r"machine learning|\bml\b|statquest|statistical learning|reinforcement|\brl course|kaggle|mlops"),
+]
+
+
+def topic(title, heads, path):
+    if path.endswith("math-for-ai.md") or "Math resources" in heads:
+        return "math"
+    for text in (title, " / ".join(reversed(heads))):
+        for key, pattern in TOPICS:
+            if re.search(pattern, text, re.I):
+                return key
+    return "general"
+
+
+def kind(url, heads, path):
+    section = " / ".join(heads).lower()
+    if not url:
+        return "Paper" if "papers" in section else "Book" if "book" in section else "Course"
+    host = urlparse(url).netloc.removeprefix("www.")
+    if host in ("youtube.com", "youtu.be"):
+        return "Video"
+    if host == "github.com":
+        return "Repo"
+    if host in ("x.com", "instagram.com", "reddit.com", "medium.com", "lnkd.in"):
+        return "Post"
+    if "book" in section:
+        return "Book"
+    if path == "courses.md" or ("ai-learning-courses" in path and "company" not in section):
+        return "Course"
+    if host.startswith(("ocw.", "web.stanford")):
+        return "Course"
+    return "Site"
+
+
+def plain(text):
+    text = LINK.sub(r"\1", text)
+    text = re.sub(r"\\(.)", r"\1", text)
+    text = re.sub(r"\*\*|__|`|(?<!\w)[*_]|[*_](?!\w)", "", text)
+    return re.sub(r"\s*pic\.twitt\S*|\s+", lambda m: "" if "pic" in m[0] else " ", text).strip()
+
+
+def url_key(url):
+    p = urlparse(url)
+    video = re.search(r"(?:list=|[?&]v=|youtu\.be/)([\w-]+)", url) if "youtu" in p.netloc else None
+    if video:
+        playlist = re.search(r"list=([\w-]+)", url)
+        return playlist[1] if playlist else video[1]
+    post = re.search(r"/status/(\d+)", p.path)
+    return post[1] if post else p.netloc.removeprefix("www.") + p.path.rstrip("/")
+
+
+def items_in(path):
+    heads, rows = ["", ""], (ROOT / path).read_text(encoding="utf-8").splitlines()
+    # Join wrapped bullet lines.
+    lines = []
+    for row in rows:
+        if lines and row.startswith("  ") and lines[-1].startswith("- ") and not row.strip().startswith("- "):
+            lines[-1] += " " + row.strip()
+        else:
+            lines.append(row)
+    for line in lines:
+        if m := re.match(r"(#{2,3}) (.+)", line):
+            heads = [m[2], ""] if len(m[1]) == 2 else [heads[0], m[2]]
+            continue
+        if heads[1].startswith("Best books") and line.startswith("| **"):
+            title, author, note = [plain(c) for c in line.strip("| ").split("|")]
+            yield {"t": title, "n": f"{author}. {note}", "u": "", "heads": heads}
+            continue
+        m = re.match(r"(?:- |\d+\. )(.+)", line)
+        if not m:
+            continue
+        added = re.search(r"\(saved (\d{4}-\d\d-\d\d)\)$", m[1])
+        body = re.sub(r"[^.]*: \[[^\]]+\]\((?!http)[^)]+\)\.?$", "", m[1])  # "See also: another file here"
+        body = re.sub(r"\s*(?:— )?Saved from .*$|\s*\(saved [\d-]+\)$|\s*(?:— )?[Ss]ame post\.$", "", body)
+        if heads[1] == "By topic":
+            area, _, books = body.partition(":** ")
+            for book in books.rstrip(".").split(" · "):
+                name, _, author = plain(book).partition(" (")
+                yield {"t": name, "n": author.rstrip(")"), "u": "", "heads": [area + " books", ""]}
+            continue
+        for part in body.split(" · "):
+            links = [(plain(t), u) for t, u in LINK.findall(part) if u.startswith("http")]
+            if not links:
+                if LINK.search(part):
+                    continue  # only points at another file in this repo
+                name, _, note = plain(part).partition(" — ")
+                if name == "3Blue1Brown":
+                    name, note = "Essence of Calculus (3Blue1Brown)", ""
+                yield {"t": name, "n": note, "u": "", "heads": heads}
+                continue
+            first = LINK.search(part)
+            while not first[2].startswith("http"):
+                first = LINK.search(part, first.end())
+            before = plain(part[: first.start()])
+            note = plain(LINK.sub("", part[first.end():], count=0) if len(links) > 1 else part[first.end():])
+            note = re.sub(r"\s*\((also in|from the Reddit)[^)]*\)|\(\s*\)|\band (its|the)\s*$", "", note)
+            note = re.sub(r"^\(([^()]*)\)", r"\1", note.strip(" —.,")).strip(" —.,")
+            yield {
+                "t": f"{before} {links[0][0]}".strip(),
+                "n": note if len(note) > 2 else "",
+                "u": links[0][1],
+                "x": [{"t": t, "u": u} for t, u in links[1:]],
+                "new": added[1] if added else "",
+                "heads": heads,
+            }
+
+
+def library():
+    seen, titles, out = {}, set(), []
+    for path in SOURCES:
+        for it in items_in(path):
+            heads = it.pop("heads")
+            short = re.sub(r"\W+", "", it["t"].lower())
+            key = url_key(it["u"]) if it["u"] else short
+            if key in seen or (not it["u"] and short in titles):
+                old = seen.get(key)
+                if old and not old["n"]:
+                    old["n"] = it["n"]
+                continue
+            titles.add(short)
+            it["k"] = kind(it["u"], heads, path)
+            it["p"] = topic(it["t"], heads, path)
+            seen[key] = it
+            out.append({k: v for k, v in it.items() if v or k in "tnu"})
+    # A book listed by name and again with a link: keep one, with the link.
+    books = {}
+    for it in out:
+        if it["k"] == "Book":
+            name = re.sub(r"\W+", "", re.sub(r"\s*\([^)]*\.\w+[^)]*\)| by .*", "", it["t"]).lower())
+            if name not in books or (it["u"] and not books[name]["u"]):
+                books[name] = it
+    return [i for i in out if i["k"] != "Book" or any(i is b for b in books.values())]
+
+
+def interview():
+    text = (ROOT / "study-tracker/interview-prep/README.md").read_text(encoding="utf-8")
+    out = []
+    for block in re.split(r"^## \d+\. ", text, flags=re.M)[1:]:
+        name = plain(block.splitlines()[0])
+        count = len(re.findall(r"^\s*- \[[ x]\]", block, flags=re.M))
+        if count and not name.startswith(PERSONAL):
+            out.append({"t": name.replace(" (your edge)", ""), "c": count})
+    return out
+
+
+def last_updated():
+    cmd = ["git", "log", "-1", "--format=%cs", "--", *SOURCES]
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def main():
+    data = {"library": library(), "interview": interview(), "updated": last_updated()}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    html = (SITE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
+    (SITE / "index.html").write_text(html, encoding="utf-8")
+    print(f"{len(data['library'])} resources, {sum(i['c'] for i in data['interview'])} interview questions")
+
+
+if __name__ == "__main__":
+    main()
